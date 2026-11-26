@@ -89,7 +89,7 @@ class ThreadPool( // @formatter:off
         tasksMutex.withWriteLock {
             tasks += task
         }
-        taskCount.incrementAndFetch()
+        val _ = taskCount.incrementAndFetch()
     }
 
     private val threads: Array<Thread> = Array(parallelism) { index ->
@@ -99,7 +99,7 @@ class ThreadPool( // @formatter:off
     private fun threadMain() {
         while (_isRunning.load()) {
             while (_isRunning.load() && taskCount.load() == 0L) Thread.yield()
-            tasksMutex.withWriteLock(tasks::removeFirstOrNull)?.let { block ->
+            val _ = tasksMutex.withWriteLock(tasks::removeFirstOrNull)?.let { block ->
                 block()
                 taskCount.decrementAndFetch()
             }

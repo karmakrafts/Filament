@@ -28,7 +28,7 @@ private val internalThreadId: AtomicInt = AtomicInt(1) // Skip 0 since that's al
 
 internal val threadAffinity: ThreadLocal<Int> = ThreadLocal.withInitial { Thread.NO_AFFINITY }
 
-internal actual fun currentThread(): Thread = JvmThread(JavaThread.currentThread(), threadAffinity.get())
+internal actual fun currentThread(): Thread = JvmThread(JavaThread.currentThread(), threadAffinity.get()!!)
 
 private class JvmThread( // @formatter:off
     val handle: JavaThread,
@@ -49,6 +49,7 @@ private class JvmThread( // @formatter:off
 @PublishedApi
 internal actual fun setThreadName(name: String?) {
     JavaThread.currentThread().apply {
+        @Suppress("DEPRECATION") // TODO: we should detect which accessor to use at runtime
         this.name = name ?: "Thread $id"
     }
 }
@@ -56,12 +57,14 @@ internal actual fun setThreadName(name: String?) {
 @PublishedApi
 internal actual fun getThreadName(): String {
     return JavaThread.currentThread().run {
+        @Suppress("DEPRECATION") // TODO: we should detect which accessor to use at runtime
         name ?: "Thread $id"
     }
 }
 
 @PublishedApi
 internal actual fun getThreadId(): ULong {
+    @Suppress("DEPRECATION") // TODO: we should detect which accessor to use at runtime
     return JavaThread.currentThread().id.toULong()
 }
 

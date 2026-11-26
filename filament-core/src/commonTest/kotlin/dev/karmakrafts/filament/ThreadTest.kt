@@ -18,7 +18,6 @@ package dev.karmakrafts.filament
 
 import kotlin.concurrent.atomics.AtomicBoolean
 import kotlin.concurrent.atomics.AtomicInt
-import kotlin.concurrent.atomics.ExperimentalAtomicApi
 import kotlin.concurrent.atomics.fetchAndIncrement
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -29,13 +28,12 @@ import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.TimeSource
 
-@OptIn(ExperimentalAtomicApi::class)
 class ThreadTest {
     @Test
     fun createAndJoin() {
         val calls = AtomicInt(0)
         val thread = Thread {
-            calls.fetchAndIncrement()
+            val _ = calls.fetchAndIncrement()
         }
         thread.join()
         assertEquals(1, calls.load())
@@ -164,7 +162,7 @@ class ThreadTest {
     fun joiningAThreadRepeatedlyDoesNotExecuteItAgain() {
         val calls = AtomicInt(0)
         val thread = Thread {
-            calls.fetchAndIncrement()
+            val _ = calls.fetchAndIncrement()
         }
         repeat(3) { thread.join() }
         assertEquals(1, calls.load())
@@ -242,7 +240,7 @@ class ThreadTest {
     fun threadResultRemainsAvailableAfterJoining() {
         val calls = AtomicInt(0)
         val thread = Thread<Int> {
-            calls.fetchAndIncrement()
+            val _ = calls.fetchAndIncrement()
             42
         }
         thread.join()

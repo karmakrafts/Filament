@@ -207,7 +207,7 @@ class ExecutorDispatcherTest {
                     launch(dispatcher) {
                         val threadId = Thread.id
                         assertNotEquals(callerId, threadId)
-                        executions[index].incrementAndFetch()
+                        val _ = executions[index].incrementAndFetch()
                         threadIdsMutex.withLock { threadIds += threadId }
                     }
                 }
