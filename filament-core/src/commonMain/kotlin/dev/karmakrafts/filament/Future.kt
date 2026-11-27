@@ -21,7 +21,7 @@ package dev.karmakrafts.filament
  *
  * @param T The type of the value that the future will complete with.
  */
-typealias CompletionCallback<T> = (T) -> Unit
+public typealias CompletionCallback<T> = (T) -> Unit
 
 /**
  * Represents a value that may be available in the future.
@@ -29,17 +29,17 @@ typealias CompletionCallback<T> = (T) -> Unit
  *
  * @param T The type of the value that the future will complete with.
  */
-interface Future<T> {
+public interface Future<T> {
     /**
      * The current value of the future, or null if the future has not completed yet.
      */
-    val value: T?
+    public val value: T?
 
     /**
      * Indicates whether the future has completed.
      * When this is true, [value] will contain the result.
      */
-    val isCompleted: Boolean
+    public val isCompleted: Boolean
 
     /**
      * Blocks the current thread until the future completes and returns the result.
@@ -50,7 +50,7 @@ interface Future<T> {
      * @return The value that the future completed with.
      * @throws IllegalStateException If the future completed but the value is still null.
      */
-    fun await(): T {
+    public fun await(): T {
         while (!isCompleted) Thread.yield()
         return requireNotNull(value) { "Could not await result of CompletableFuture" }
     }

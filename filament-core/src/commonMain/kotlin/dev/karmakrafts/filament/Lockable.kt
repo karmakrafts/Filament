@@ -29,21 +29,21 @@ package dev.karmakrafts.filament
  *
  * @see Mutex for a concrete implementation
  */
-interface Lockable {
+public interface Lockable {
     /**
      * Acquires the lock, blocking the current thread until the lock is available.
      *
      * If the lock is already held by another thread, this method will block until
      * the lock becomes available.
      */
-    fun lock()
+    public fun lock()
 
     /**
      * Attempts to acquire the lock without blocking.
      *
      * @return `true` if the lock was acquired, `false` otherwise
      */
-    fun tryLock(): Boolean
+    public fun tryLock(): Boolean
 
     /**
      * Releases the lock, allowing other threads to acquire it.
@@ -51,7 +51,7 @@ interface Lockable {
      * This method should only be called by the thread that currently holds the lock.
      * Behavior is undefined if called by a thread that does not hold the lock.
      */
-    fun unlock()
+    public fun unlock()
 }
 
 /**
@@ -75,7 +75,7 @@ interface Lockable {
  * @param closure The code block to execute while holding the lock.
  * @return The result of the [closure] execution.
  */
-inline fun <reified R> Lockable.withLock(closure: () -> R): R {
+public inline fun <reified R> Lockable.withLock(closure: () -> R): R {
     return try {
         lock()
         closure()
@@ -111,7 +111,7 @@ inline fun <reified R> Lockable.withLock(closure: () -> R): R {
  * @param closure The code block to execute if the lock is successfully acquired.
  * @return The result of the [closure] execution if the lock was acquired, or [defaultValue] otherwise.
  */
-inline fun <reified R> Lockable.tryWithLock(defaultValue: R, closure: () -> R): R {
+public inline fun <reified R> Lockable.tryWithLock(defaultValue: R, closure: () -> R): R {
     if (!tryLock()) return defaultValue
     return try {
         closure()

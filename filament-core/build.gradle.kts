@@ -61,6 +61,7 @@ platformPackage.registerCopyAndroidJniLibraryTasks("platform", "filament-platfor
 
 kotlin {
     defaultCompilerOptions()
+    explicitApi()
     compilerOptions {
         freeCompilerArgs.add("-Xexpect-actual-classes")
     }

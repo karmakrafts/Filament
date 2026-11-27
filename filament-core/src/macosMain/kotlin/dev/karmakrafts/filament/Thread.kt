@@ -43,7 +43,7 @@ import platform.posix.pthread_mach_thread_np
 import platform.posix.pthread_tVar
 import platform.posix.sysconf
 
-actual fun Thread( // @formatter:off
+public actual fun Thread( // @formatter:off
     affinity: Int,
     stackSize: Long,
     detached: Boolean,

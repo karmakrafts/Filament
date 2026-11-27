@@ -96,7 +96,7 @@ class ThreadTest {
     @Test
     fun checkSeparateThreadId() {
         val parentId = Thread.id
-        val id = Thread<ULong> { Thread.id }.awaitResult()
+        val id = Thread<ULong> { Thread.id }.joinWithResult()
         assertNotEquals(0UL, id)
         assertNotEquals(parentId, id)
         assertEquals(parentId, Thread.id)
@@ -105,7 +105,7 @@ class ThreadTest {
     @Test
     fun setAndGetThreadAffinity() {
         val thread = Thread<Int>(affinity = 0) { Thread.current().affinity }
-        val affinity = thread.awaitResult()
+        val affinity = thread.joinWithResult()
         assertEquals(0, thread.affinity)
         assertEquals(0, affinity)
     }
@@ -116,7 +116,7 @@ class ThreadTest {
             val before = Thread.current().affinity
             Thread(affinity = 0) {}.join()
             before to Thread.current().affinity
-        }.awaitResult()
+        }.joinWithResult()
         assertEquals(affinities.first, affinities.second)
     }
 
@@ -124,7 +124,7 @@ class ThreadTest {
     fun threadWithResult() {
         val result = Thread<String> {
             "Hello, World!"
-        }.awaitResult()
+        }.joinWithResult()
         assertEquals("Hello, World!", result)
     }
 
@@ -172,7 +172,7 @@ class ThreadTest {
     @Test
     fun currentThreadReportsThatItIsAlive() {
         assertTrue(Thread.current().isAlive)
-        assertTrue(Thread<Boolean> { Thread.current().isAlive }.awaitResult())
+        assertTrue(Thread<Boolean> { Thread.current().isAlive }.joinWithResult())
     }
 
     @Test
@@ -183,7 +183,7 @@ class ThreadTest {
             val name = Thread<String> {
                 Thread.name = "worker-test"
                 Thread.name
-            }.awaitResult()
+            }.joinWithResult()
             assertEquals("worker-test", name)
             assertEquals("parent-test", Thread.name)
         }
@@ -244,7 +244,7 @@ class ThreadTest {
             42
         }
         thread.join()
-        repeat(3) { assertEquals(42, thread.awaitResult()) }
+        repeat(3) { assertEquals(42, thread.joinWithResult()) }
         assertEquals(1, calls.load())
         assertFalse(thread.isAlive)
         assertFalse(thread.isDetached)

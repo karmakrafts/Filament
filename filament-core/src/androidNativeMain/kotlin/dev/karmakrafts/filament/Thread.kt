@@ -113,7 +113,7 @@ internal actual fun sleepThread(millis: Long): Long = memScoped {
     start.elapsedNow().inWholeMilliseconds
 }
 
-actual fun Thread( // @formatter:off
+public actual fun Thread( // @formatter:off
     affinity: Int,
     stackSize: Long,
     detached: Boolean,

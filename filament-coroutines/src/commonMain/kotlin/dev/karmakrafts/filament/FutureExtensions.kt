@@ -29,7 +29,7 @@ import kotlinx.coroutines.yield
  * @return A [Future] that completes when the [Deferred] completes.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
-fun <T> Deferred<T>.asFuture(): Future<T> = object : Future<T> {
+public fun <T> Deferred<T>.asFuture(): Future<T> = object : Future<T> {
     override val value: T
         get() = getCompleted()
 
@@ -51,7 +51,7 @@ fun <T> Deferred<T>.asFuture(): Future<T> = object : Future<T> {
  * @param block The suspending function to execute asynchronously.
  * @return A [CompletableFuture] that will be completed with the result of the block.
  */
-inline fun <T> CompletableFuture.Companion.asyncSuspend( // @formatter:off
+public inline fun <T> CompletableFuture.Companion.asyncSuspend( // @formatter:off
     executor: Executor,
     crossinline block: suspend () -> T
 ): CompletableFuture<T> { // @formatter:on
@@ -71,7 +71,7 @@ inline fun <T> CompletableFuture.Companion.asyncSuspend( // @formatter:off
  * @return The value that the future completed with.
  * @throws IllegalArgumentException If the future completed but the value is null.
  */
-suspend fun <T> Future<T>.awaitSuspend(): T {
+public suspend fun <T> Future<T>.awaitSuspend(): T {
     while (!isCompleted) yield()
     return requireNotNull(value) { "Could not await result of Future" }
 }

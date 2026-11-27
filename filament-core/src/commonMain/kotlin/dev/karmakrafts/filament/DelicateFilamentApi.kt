@@ -18,4 +18,4 @@ package dev.karmakrafts.filament
 
 @RequiresOptIn(message = "The API you are trying to use is very sensitive and may cause hard program faults if used incorrectly")
 @Target(AnnotationTarget.FUNCTION, AnnotationTarget.PROPERTY)
-annotation class DelicateFilamentApi
+public annotation class DelicateFilamentApi

@@ -60,7 +60,7 @@ class ProcessorTest {
             val start = Processor.ticks
             Thread.sleep(1)
             start to Processor.ticks
-        }.awaitResult()
+        }.joinWithResult()
         assertTrue(result.second > result.first, "The processor counter must advance on a worker thread")
     }
 
@@ -76,7 +76,7 @@ class ProcessorTest {
     fun processorInformationIsConsistentAcrossThreads() {
         val expected = ProcessorInfo()
         repeat(4) {
-            val result = Thread<ProcessorInfo> { ProcessorInfo() }.awaitResult()
+            val result = Thread<ProcessorInfo> { ProcessorInfo() }.joinWithResult()
             assertEquals(expected, result)
         }
     }

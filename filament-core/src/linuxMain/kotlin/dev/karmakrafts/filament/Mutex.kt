@@ -50,6 +50,6 @@ private class LinuxMutex(
     }
 }
 
-actual fun Mutex(): Mutex = LinuxMutex(BoxedMutexHandle(LinuxMutexHandle(nativeHeap.alloc<pthread_mutex_t> {
+public actual fun Mutex(): Mutex = LinuxMutex(BoxedMutexHandle(LinuxMutexHandle(nativeHeap.alloc<pthread_mutex_t> {
     pthread_mutex_init(ptr, null)
 })))

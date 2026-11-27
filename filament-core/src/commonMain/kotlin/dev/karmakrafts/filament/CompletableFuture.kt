@@ -26,10 +26,10 @@ import kotlin.concurrent.atomics.AtomicReference
  * @param T The type of the value that the future will complete with.
  * @param defaultValue The initial value of the future, defaults to null.
  */
-class CompletableFuture<T>( // @formatter:off
+public class CompletableFuture<T>( // @formatter:off
     defaultValue: T? = null
 ) : Future<T> { // @formatter:on
-    companion object {
+    public companion object {
         /**
          * Creates a CompletableFuture that will be completed with the result of the provided block.
          * The block will be executed asynchronously on the provided executor.
@@ -39,7 +39,7 @@ class CompletableFuture<T>( // @formatter:off
          * @param block The function to execute asynchronously.
          * @return A CompletableFuture that will be completed with the result of the block.
          */
-        inline fun <T> async(executor: Executor, crossinline block: () -> T): CompletableFuture<T> {
+        public inline fun <T> async(executor: Executor, crossinline block: () -> T): CompletableFuture<T> {
             val future = CompletableFuture<T>()
             executor.enqueueTask { future.complete(block()) }
             return future
@@ -63,7 +63,7 @@ class CompletableFuture<T>( // @formatter:off
      *
      * @param value The value to complete the future with.
      */
-    fun complete(value: T) {
+    public fun complete(value: T) {
         if (!_isCompleted.compareAndSet(expectedValue = false, newValue = true)) return
         this._value.store(value)
         _completionCallback.load()?.invoke(value)
@@ -78,7 +78,7 @@ class CompletableFuture<T>( // @formatter:off
      * @param callback The function to invoke when the future completes.
      * @return This future instance to allow for method chaining.
      */
-    fun onCompletion(callback: CompletionCallback<T>): Future<T> {
+    public fun onCompletion(callback: CompletionCallback<T>): Future<T> {
         val currentCallback = _completionCallback.load()
         if (currentCallback == null) {
             _completionCallback.store(callback)
@@ -97,4 +97,4 @@ class CompletableFuture<T>( // @formatter:off
  * It can be used for synchronization between threads, where the completion
  * of the barrier signals that some operation has completed.
  */
-typealias Barrier = CompletableFuture<Unit>
+public typealias Barrier = CompletableFuture<Unit>

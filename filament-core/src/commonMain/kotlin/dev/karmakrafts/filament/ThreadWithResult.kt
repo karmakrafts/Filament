@@ -21,7 +21,7 @@ package dev.karmakrafts.filament
  *
  * @param R The type of the result returned by the thread.
  */
-interface ThreadWithResult<R> : Thread {
+public interface ThreadWithResult<R> : Thread {
     /**
      * Blocks the current thread until this thread has completed and returns its result.
      *
@@ -30,7 +30,7 @@ interface ThreadWithResult<R> : Thread {
      *
      * @return The result produced by the thread's execution.
      */
-    fun awaitResult(): R
+    public fun joinWithResult(): R
 }
 
 private class ThreadWithResultImpl<R>( // @formatter:off
@@ -57,13 +57,13 @@ private class ThreadWithResultImpl<R>( // @formatter:off
 
     override fun detach() = delegate.detach()
 
-    override fun awaitResult(): R {
+    override fun joinWithResult(): R {
         delegate.join()
         return result.await()
     }
 
     override fun join() {
-        awaitResult()
+        joinWithResult()
     }
 }
 
@@ -77,7 +77,7 @@ private class ThreadWithResultImpl<R>( // @formatter:off
  * @param function The block of code to be executed by the thread, which returns a result.
  * @return A new [ThreadWithResult] instance.
  */
-fun <R> Thread(
+public fun <R> Thread(
     affinity: Int = Thread.NO_AFFINITY,
     stackSize: Long = Thread.DEFAULT_STACK_SIZE,
     detached: Boolean = false,

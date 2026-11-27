@@ -24,7 +24,7 @@ import java.util.concurrent.Executor as JavaExecutor
  *
  * @return A Filament Executor that delegates task execution to this Java Executor.
  */
-fun JavaExecutor.asFilamentExecutor(): Executor = object : Executor {
+public fun JavaExecutor.asFilamentExecutor(): Executor = object : Executor {
     override fun enqueueTask(task: () -> Unit) = execute(task)
     override fun close() = Unit
 }
@@ -35,6 +35,6 @@ fun JavaExecutor.asFilamentExecutor(): Executor = object : Executor {
  *
  * @return A Java Executor that delegates task execution to this Filament Executor.
  */
-fun Executor.asJavaExecutor(): JavaExecutor = JavaExecutor { block ->
+public fun Executor.asJavaExecutor(): JavaExecutor = JavaExecutor { block ->
     enqueueTask(block::run)
 }

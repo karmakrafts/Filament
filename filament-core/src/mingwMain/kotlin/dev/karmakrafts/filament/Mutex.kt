@@ -48,7 +48,7 @@ private class WindowsMutex(
     }
 }
 
-actual fun Mutex(): Mutex {
+public actual fun Mutex(): Mutex {
     val handle = checkNotNull(CreateMutexW(null, FALSE, null)) {
         "Could not create mutex"
     }

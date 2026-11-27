@@ -3,8 +3,8 @@
 ### Added
 
 - `Thread.spinLoopHint()` for more efficient spin loops compared to `Thread.yield()` if applicable
-- `Processor.vendor` exposes the human readable CPU vendor name
-- `Processor.model` exposes the human readable CPU model name
+- `Processor.vendor` exposes the human-readable CPU vendor name
+- `Processor.model` exposes the human-readable CPU model name
 - `Processor.ticksSupported` to determine whether the CPU has a timestamp counter
 - `Processor.ticks` to get the timestamp counter of the CPU
 
@@ -15,15 +15,16 @@
 
 ### Changed
 
-- Updated to Gradle 9.9.2
+- **BREAKING**: Renamed `ThreadWithResult.joinWithResult` to `ThreadWithResult.joinWithResult`
+- Updated to Gradle 9.9.3
 - Updated to AGP 9.5.3
 - Updated to Kotlin 2.5.0-RC2
 - Updated to kotlinx.io 0.9.3
 - Updated to Dokka 2.3.0
-- Updated to Karma Conventions 1.23.0.328-SNAPSHOT
+- Updated to Karma Conventions 1.23.0.329-SNAPSHOT
 - Updated to kotlinx.serialization 1.13.0
 - Updated to OSHI 7.8.0
-- Improved test coverage accross public API
+- Improved test coverage across public API
 
 ## [2.3.0]
 

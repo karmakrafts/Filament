@@ -40,23 +40,23 @@ internal expect fun spinLoopHintThread()
  * Represents a thread of execution in a multiprocessing environment.
  * This interface provides a cross-platform API for thread management.
  */
-interface Thread {
-    companion object {
+public interface Thread {
+    public companion object {
         /**
          * Constant representing no CPU affinity.
          */
-        const val NO_AFFINITY: Int = -1
+        public const val NO_AFFINITY: Int = -1
 
         /**
          * Constant representing the default stack size for new threads.
          */
-        const val DEFAULT_STACK_SIZE: Long = -1L
+        public const val DEFAULT_STACK_SIZE: Long = -1L
 
         /**
          * Gets or sets the name of the current thread.
          * Thread names are useful for debugging and logging purposes.
          */
-        inline var name: String
+        public inline var name: String
             get() = getThreadName()
             set(value) {
                 setThreadName(value)
@@ -67,7 +67,7 @@ interface Thread {
          *
          * @return The thread ID as an unsigned long integer.
          */
-        inline val id: ULong
+        public inline val id: ULong
             get() = getThreadId()
 
         /**
@@ -75,13 +75,13 @@ interface Thread {
          *
          * @return A Thread object representing the current thread.
          */
-        fun current(): Thread = currentThread()
+        public fun current(): Thread = currentThread()
 
         /**
          * Yields the current thread's execution, allowing other threads to execute.
          * This is a hint to the scheduler that the current thread is willing to yield its current use of the CPU.
          */
-        fun yield() = yieldThread()
+        public fun yield(): Unit = yieldThread()
 
         /**
          * Hints that the current thread is busy-waiting in a spin loop.
@@ -93,7 +93,7 @@ interface Thread {
          * This does not provide synchronization or memory visibility guarantees;
          * the loop must use appropriate atomic operations or other synchronization to observe changes.
          */
-        fun spinLoopHint() = spinLoopHintThread()
+        public fun spinLoopHint(): Unit = spinLoopHintThread()
 
         /**
          * Causes the current thread to sleep for the specified number of milliseconds.
@@ -102,41 +102,41 @@ interface Thread {
          * @param millis The number of milliseconds to sleep.
          * @return The actual time slept in milliseconds, which may differ from the requested time.
          */
-        fun sleep(millis: Long): Long = sleepThread(millis)
+        public fun sleep(millis: Long): Long = sleepThread(millis)
 
         /**
          * Same as [sleep], except that it takes and returns a [Duration] for ease-of-use.
          */
-        fun sleep(duration: Duration): Duration = sleep(duration.inWholeMilliseconds).milliseconds
+        public fun sleep(duration: Duration): Duration = sleep(duration.inWholeMilliseconds).milliseconds
     }
 
     /**
      * The CPU affinity of this thread, or [NO_AFFINITY] if none is set.
      */
-    val affinity: Int
+    public val affinity: Int
 
     /**
      * True if this thread is running and hasn't been joined.
      */
-    val isAlive: Boolean
+    public val isAlive: Boolean
 
     /**
      * True if this thread was detached from the parent thread,
      * meaning it will keep running even if the creating thread terminates.
      */
-    val isDetached: Boolean
+    public val isDetached: Boolean
 
     /**
      * Waits for this thread to die.
      * The calling thread will block until this thread has completed its execution.
      */
-    fun join()
+    public fun join()
 
     /**
      * Detaches this thread, allowing it to run independently of the parent thread.
      * A detached thread will continue to run even after the parent thread has completed.
      */
-    fun detach()
+    public fun detach()
 }
 
 /**
@@ -148,7 +148,7 @@ interface Thread {
  * @param function The block of code to be executed by the thread.
  * @return A new [Thread] instance.
  */
-expect fun Thread(
+public expect fun Thread(
     affinity: Int = Thread.NO_AFFINITY,
     stackSize: Long = Thread.DEFAULT_STACK_SIZE,
     detached: Boolean = false,

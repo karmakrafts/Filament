@@ -22,7 +22,7 @@ package dev.karmakrafts.filament
  * This object allows access to various processor-related properties
  * in a platform-independent way.
  */
-expect object Processor {
+public expect object Processor {
     /**
      * Returns the processor vendor reported by the platform.
      *
@@ -31,7 +31,7 @@ expect object Processor {
      *
      * @return The platform's processor vendor string.
      */
-    val vendor: String
+    public val vendor: String
 
     /**
      * Returns the processor model reported by the platform.
@@ -41,7 +41,7 @@ expect object Processor {
      *
      * @return The platform's processor model string.
      */
-    val model: String
+    public val model: String
 
     /**
      * Indicates whether the platform supports reading the processor counter.
@@ -52,7 +52,7 @@ expect object Processor {
      * @return `true` if processor ticks are supported, `false` otherwise.
      */
     @DelicateFilamentApi
-    val ticksSupported: Boolean
+    public val ticksSupported: Boolean
 
     /**
      * Returns the current value of the processor's hardware counter.
@@ -68,14 +68,14 @@ expect object Processor {
      * @return The current processor counter value in ticks.
      */
     @DelicateFilamentApi
-    val ticks: ULong
+    public val ticks: ULong
 
     /**
      * Indicates whether the processor architecture is 64-bit.
      *
      * @return `true` if the processor is 64-bit, `false` otherwise.
      */
-    val is64Bit: Boolean
+    public val is64Bit: Boolean
 
     /**
      * Returns the number of logical processor cores available to the runtime.
@@ -85,5 +85,5 @@ expect object Processor {
      *
      * @return The number of logical processor cores.
      */
-    val logicalCores: Int
+    public val logicalCores: Int
 }

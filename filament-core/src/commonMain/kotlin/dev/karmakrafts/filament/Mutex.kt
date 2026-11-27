@@ -36,7 +36,7 @@ package dev.karmakrafts.filament
  * }
  * ```
  */
-interface Mutex : Lockable
+public interface Mutex : Lockable
 
 /**
  * Creates and starts a new [Mutex].
@@ -64,4 +64,4 @@ interface Mutex : Lockable
  *
  * @return A new [Mutex] instance.
  */
-expect fun Mutex(): Mutex
+public expect fun Mutex(): Mutex

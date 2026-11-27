@@ -73,7 +73,7 @@ private value class AndroidSharedMutex(
     }
 }
 
-actual fun SharedMutex(): SharedMutex =
+public actual fun SharedMutex(): SharedMutex =
     AndroidSharedMutex(BoxedSharedMutexHandle(AndroidSharedMutexHandle(nativeHeap.alloc<pthread_rwlock_t> {
         pthread_rwlock_init(ptr, null)
     })))

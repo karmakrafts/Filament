@@ -47,6 +47,7 @@ configureDokka {
 
 kotlin {
     defaultCompilerOptions()
+    explicitApi()
     withSourcesJar()
     withAndroidLibrary(namespace = "$group.coroutines", minSdk = provider { "26" }) {
         withDefaultHostTests()

@@ -38,4 +38,4 @@ private class JvmSharedMutex : SharedMutex {
     override fun unlock() = readLock.unlock()
 }
 
-actual fun SharedMutex(): SharedMutex = JvmSharedMutex()
+public actual fun SharedMutex(): SharedMutex = JvmSharedMutex()

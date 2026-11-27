@@ -50,6 +50,6 @@ private value class AndroidMutex(
     }
 }
 
-actual fun Mutex(): Mutex = AndroidMutex(BoxedMutexHandle(AndroidMutexHandle(nativeHeap.alloc<pthread_mutex_t> {
+public actual fun Mutex(): Mutex = AndroidMutex(BoxedMutexHandle(AndroidMutexHandle(nativeHeap.alloc<pthread_mutex_t> {
     pthread_mutex_init(ptr, null)
 })))

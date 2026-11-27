@@ -20,7 +20,6 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.InternalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.Runnable
-import kotlin.concurrent.atomics.ExperimentalAtomicApi
 import kotlin.coroutines.CoroutineContext
 
 /**
@@ -29,7 +28,7 @@ import kotlin.coroutines.CoroutineContext
  *
  * @property executor The [Executor] to which tasks will be delegated.
  */
-@OptIn(ExperimentalAtomicApi::class, InternalCoroutinesApi::class)
+@OptIn(InternalCoroutinesApi::class)
 internal class ExecutorDispatcher(
     private val executor: Executor, parentContext: CoroutineContext?
 ) : CoroutineDispatcher() {
@@ -51,6 +50,6 @@ internal class ExecutorDispatcher(
  * @param parentContext A coroutine context used as the parent context of the newly created Executor.
  * @return A [CoroutineDispatcher] that delegates task execution to this [Executor].
  */
-fun Executor.asDispatcher(
+public fun Executor.asDispatcher(
     parentContext: CoroutineContext? = null
 ): CoroutineDispatcher = ExecutorDispatcher(this, parentContext)

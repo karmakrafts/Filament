@@ -22,7 +22,7 @@ import kotlinx.coroutines.yield
  * Same as [Thread.yield] except that it yields the
  * current coroutine instead of blocking the current thread.
  */
-suspend fun Thread.joinSuspend() {
+public suspend fun Thread.joinSuspend() {
     // While the thread is still alive, we yield back to the coroutine scheduler
     while (isAlive) yield()
 }

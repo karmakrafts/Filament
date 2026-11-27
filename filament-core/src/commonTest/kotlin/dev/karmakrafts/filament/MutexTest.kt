@@ -32,7 +32,7 @@ class MutexTest {
         val acquired = mutex.tryLock()
         if (acquired) mutex.unlock()
         acquired
-    }.awaitResult()
+    }.joinWithResult()
 
     @Test
     fun tryLockSucceedsOnAnUnlockedMutex() {
@@ -89,7 +89,7 @@ class MutexTest {
         mutex.withLock {
             val acquired = Thread<Boolean> {
                 other.tryWithLock(false) { true }
-            }.awaitResult()
+            }.joinWithResult()
             assertTrue(acquired)
             assertFalse(tryLockFromAnotherThread())
         }
@@ -137,7 +137,7 @@ class MutexTest {
                     42
                 }
                 value to called
-            }.awaitResult()
+            }.joinWithResult()
             assertEquals(-1 to false, result)
             assertFalse(tryLockFromAnotherThread())
         }

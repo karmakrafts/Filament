@@ -16,7 +16,7 @@
 
 package dev.karmakrafts.filament
 
-object FilamentPlatform {
+internal object FilamentPlatform {
     init {
         NativeLoader.ensureLoaded()
     }

@@ -32,13 +32,13 @@ class SharedMutexTest {
         val acquired = mutex.tryLock()
         if (acquired) mutex.unlock()
         acquired
-    }.awaitResult()
+    }.joinWithResult()
 
     private fun tryWriteLockFromAnotherThread(): Boolean = Thread<Boolean> {
         val acquired = mutex.tryLockWrite()
         if (acquired) mutex.unlockWrite()
         acquired
-    }.awaitResult()
+    }.joinWithResult()
 
     @Test
     fun tryReadLockSucceedsOnAnUnlockedMutex() {
@@ -75,7 +75,7 @@ class SharedMutexTest {
                 theValue
             }
         }
-        val result = thread2.awaitResult()
+        val result = thread2.joinWithResult()
         assertEquals(4444, result)
         mutex.withLock {
             assertEquals(4444, theValue)
@@ -124,7 +124,7 @@ class SharedMutexTest {
         mutex.withWriteLock {
             val acquired = Thread<Boolean> {
                 other.tryWithWriteLock(false) { true }
-            }.awaitResult()
+            }.joinWithResult()
             assertTrue(acquired)
             assertFalse(tryReadLockFromAnotherThread())
             assertFalse(tryWriteLockFromAnotherThread())
@@ -187,7 +187,7 @@ class SharedMutexTest {
                     42
                 }
                 value to called
-            }.awaitResult()
+            }.joinWithResult()
             assertEquals(-1 to false, result)
             assertFalse(tryWriteLockFromAnotherThread())
         }
@@ -228,7 +228,7 @@ class SharedMutexTest {
                     42
                 }
                 value to called
-            }.awaitResult()
+            }.joinWithResult()
             assertEquals(-1 to false, result)
             assertFalse(tryWriteLockFromAnotherThread())
         }
@@ -245,7 +245,7 @@ class SharedMutexTest {
                     42
                 }
                 value to called
-            }.awaitResult()
+            }.joinWithResult()
             assertEquals(-1 to false, result)
             assertFalse(tryReadLockFromAnotherThread())
         }
@@ -286,7 +286,7 @@ class SharedMutexTest {
         mutex.withLock {
             val acquired = Thread<Boolean> {
                 mutex.writeLockable.tryWithLock(false) { true }
-            }.awaitResult()
+            }.joinWithResult()
             assertFalse(acquired)
         }
     }

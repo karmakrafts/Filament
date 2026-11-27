@@ -28,14 +28,14 @@ import kotlin.concurrent.atomics.incrementAndFetch
  * @param index The index of the thread in the pool, useful for naming or configuring threads.
  * @return A new Thread instance.
  */
-typealias ThreadFactory = (block: () -> Unit, index: Int) -> Thread
+public typealias ThreadFactory = (block: () -> Unit, index: Int) -> Thread
 
 /**
  * The default [ThreadFactory] implementation.
  *
  * This factory creates a new [Thread] for each task, ignoring the index parameter.
  */
-val defaultThreadFactory: ThreadFactory = { block, _ -> Thread(function = block) }
+public val defaultThreadFactory: ThreadFactory = { block, _ -> Thread(function = block) }
 
 /**
  * A pool of worker threads that can execute tasks concurrently.
@@ -46,7 +46,7 @@ val defaultThreadFactory: ThreadFactory = { block, _ -> Thread(function = block)
  * @param threadFactory The factory used to create worker threads. Defaults to [defaultThreadFactory].
  * @param parallelism The number of worker threads in the pool. Defaults to 1.
  */
-class ThreadPool( // @formatter:off
+public class ThreadPool( // @formatter:off
     threadFactory: ThreadFactory = defaultThreadFactory,
     parallelism: Int = 1
 ) : Executor { // @formatter:on
@@ -67,7 +67,7 @@ class ThreadPool( // @formatter:off
      *
      * @return A list containing all tasks currently in the queue.
      */
-    inline val activeJobs: List<() -> Unit>
+    public inline val activeJobs: List<() -> Unit>
         get() = tasksMutex.withLock { tasks.toCollection(ArrayList()) }
 
     /**
@@ -76,7 +76,7 @@ class ThreadPool( // @formatter:off
      *
      * @return True if the thread pool is running, false otherwise.
      */
-    inline val isRunning: Boolean
+    public inline val isRunning: Boolean
         get() = _isRunning.load()
 
     /**

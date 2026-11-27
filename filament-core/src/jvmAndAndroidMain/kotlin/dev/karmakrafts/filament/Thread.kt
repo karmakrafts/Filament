@@ -78,7 +78,7 @@ internal actual fun yieldThread() {
     JavaThread.yield()
 }
 
-actual fun Thread( // @formatter:off
+public actual fun Thread( // @formatter:off
     affinity: Int,
     stackSize: Long,
     detached: Boolean,

@@ -102,7 +102,7 @@ internal actual fun sleepThread(millis: Long): Long {
     return millis // TODO: actually measure passed time
 }
 
-actual fun Thread( // @formatter:off
+public actual fun Thread( // @formatter:off
     affinity: Int,
     stackSize: Long,
     detached: Boolean,

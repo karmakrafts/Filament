@@ -20,7 +20,7 @@ package dev.karmakrafts.filament
  * An interface for executing tasks asynchronously.
  * Implementations of this interface provide a way to execute tasks in a separate thread or thread pool.
  */
-interface Executor : AutoCloseable {
+public interface Executor : AutoCloseable {
     /**
      * Submits a task for asynchronous execution.
      *
@@ -29,5 +29,5 @@ interface Executor : AutoCloseable {
      *
      * @param task The block of code to be executed.
      */
-    fun enqueueTask(task: () -> Unit)
+    public fun enqueueTask(task: () -> Unit)
 }

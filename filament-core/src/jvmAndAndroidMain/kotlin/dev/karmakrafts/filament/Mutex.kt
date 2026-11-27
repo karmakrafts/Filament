@@ -28,4 +28,4 @@ private class JvmMutex : Mutex {
     override fun unlock() = lock.unlock()
 }
 
-actual fun Mutex(): Mutex = JvmMutex()
+public actual fun Mutex(): Mutex = JvmMutex()

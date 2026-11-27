@@ -36,7 +36,7 @@ import platform.posix.pthread_attr_t
 import platform.posix.pthread_create
 import platform.posix.pthread_tVar
 
-actual fun Thread( // @formatter:off
+public actual fun Thread( // @formatter:off
     affinity: Int,
     stackSize: Long,
     detached: Boolean,

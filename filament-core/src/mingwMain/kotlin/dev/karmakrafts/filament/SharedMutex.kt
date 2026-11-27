@@ -75,7 +75,7 @@ private class WindowsSharedMutex(
     }
 }
 
-actual fun SharedMutex(): SharedMutex {
+public actual fun SharedMutex(): SharedMutex {
     val handle = nativeHeap.alloc<SRWLOCK> {
         InitializeSRWLock(ptr)
     }

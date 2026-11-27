@@ -20,20 +20,20 @@ import oshi.SystemInfo
 
 private val systemInfo: SystemInfo by lazy(::SystemInfo)
 
-actual object Processor {
-    actual val is64Bit: Boolean = System.getProperty("sun.arch.data.model")?.toIntOrNull() == 64
-    actual val logicalCores: Int = Runtime.getRuntime().availableProcessors()
+public actual object Processor {
+    public actual val is64Bit: Boolean = System.getProperty("sun.arch.data.model")?.toIntOrNull() == 64
+    public actual val logicalCores: Int = Runtime.getRuntime().availableProcessors()
 
-    actual val vendor: String
+    public actual val vendor: String
         get() = systemInfo.hardware.processor.processorIdentifier.vendor
 
-    actual val model: String
+    public actual val model: String
         get() = systemInfo.hardware.processor.processorIdentifier.model
 
     @DelicateFilamentApi
-    actual val ticksSupported: Boolean by lazy { FilamentPlatform.areTicksSupported() }
+    public actual val ticksSupported: Boolean by lazy { FilamentPlatform.areTicksSupported() }
 
     @DelicateFilamentApi
-    actual val ticks: ULong
+    public actual val ticks: ULong
         get() = FilamentPlatform.getTicks().toULong()
 }

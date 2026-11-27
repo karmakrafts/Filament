@@ -73,7 +73,7 @@ private class AppleSharedMutex(
     }
 }
 
-actual fun SharedMutex(): SharedMutex =
+public actual fun SharedMutex(): SharedMutex =
     AppleSharedMutex(BoxedSharedMutexHandle(AppleSharedMutexHandle(nativeHeap.alloc<pthread_rwlock_t> {
         pthread_rwlock_init(ptr, null)
     })))

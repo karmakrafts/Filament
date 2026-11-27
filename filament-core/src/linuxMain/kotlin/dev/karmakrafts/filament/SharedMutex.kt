@@ -73,7 +73,7 @@ private class LinuxSharedMutex(
     }
 }
 
-actual fun SharedMutex(): SharedMutex =
+public actual fun SharedMutex(): SharedMutex =
     LinuxSharedMutex(BoxedSharedMutexHandle(LinuxSharedMutexHandle(nativeHeap.alloc<pthread_rwlock_t> {
         pthread_rwlock_init(ptr, null)
     })))

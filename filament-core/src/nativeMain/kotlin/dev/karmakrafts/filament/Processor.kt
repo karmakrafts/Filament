@@ -28,24 +28,24 @@ internal expect fun getProcessorVendor(): String
 internal expect fun getProcessorModel(): String
 
 @OptIn(ExperimentalForeignApi::class)
-actual object Processor {
-    actual val is64Bit: Boolean
+public actual object Processor {
+    public actual val is64Bit: Boolean
         get() = Platform.cpuArchitecture.bitness == 64
 
-    actual val logicalCores: Int
+    public actual val logicalCores: Int
         get() = Platform.getAvailableProcessors()
 
-    actual val vendor: String
+    public actual val vendor: String
         get() = getProcessorVendor()
 
-    actual val model: String
+    public actual val model: String
         get() = getProcessorModel()
 
     @DelicateFilamentApi
-    actual val ticksSupported: Boolean
+    public actual val ticksSupported: Boolean
         get() = filament_are_ticks_supported()
 
     @DelicateFilamentApi
-    actual val ticks: ULong
+    public actual val ticks: ULong
         get() = filament_get_ticks()
 }

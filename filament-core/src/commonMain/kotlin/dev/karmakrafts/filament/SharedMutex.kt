@@ -48,13 +48,13 @@ internal class WriteLockable(
  * infrequently, as it allows for better concurrency than a standard [Mutex] when multiple
  * readers are active.
  */
-interface SharedMutex : Lockable {
+public interface SharedMutex : Lockable {
     /**
      * A [Lockable] that provides access to the write lock functionality.
      *
      * This property allows using the write lock with APIs that accept a [Lockable].
      */
-    val writeLockable: Lockable
+    public val writeLockable: Lockable
 
     /**
      * Acquires the write lock, blocking the current thread until the lock is available.
@@ -62,14 +62,14 @@ interface SharedMutex : Lockable {
      * If any read locks or a write lock is already held, this method will block until
      * all locks are released and this thread can acquire the write lock.
      */
-    fun lockWrite()
+    public fun lockWrite()
 
     /**
      * Attempts to acquire the write lock without blocking.
      *
      * @return `true` if the write lock was acquired, `false` otherwise
      */
-    fun tryLockWrite(): Boolean
+    public fun tryLockWrite(): Boolean
 
     /**
      * Releases the write lock, allowing other threads to acquire read or write locks.
@@ -77,7 +77,7 @@ interface SharedMutex : Lockable {
      * This method should only be called by the thread that currently holds the write lock.
      * Behavior is undefined if called by a thread that does not hold the write lock.
      */
-    fun unlockWrite()
+    public fun unlockWrite()
 }
 
 /**
@@ -105,7 +105,7 @@ interface SharedMutex : Lockable {
  * @param closure The code block to execute while holding the write lock.
  * @return The result of the [closure] execution.
  */
-inline fun <reified R> SharedMutex.withWriteLock(closure: () -> R): R {
+public inline fun <reified R> SharedMutex.withWriteLock(closure: () -> R): R {
     try {
         lockWrite()
         return closure()
@@ -142,7 +142,7 @@ inline fun <reified R> SharedMutex.withWriteLock(closure: () -> R): R {
  * @param closure The code block to execute if the write lock is successfully acquired.
  * @return The result of the [closure] execution if the write lock was acquired, or [defaultValue] otherwise.
  */
-inline fun <reified R> SharedMutex.tryWithWriteLock(defaultValue: R, closure: () -> R): R {
+public inline fun <reified R> SharedMutex.tryWithWriteLock(defaultValue: R, closure: () -> R): R {
     if (!tryLockWrite()) return defaultValue
     try {
         return closure()
@@ -163,4 +163,4 @@ inline fun <reified R> SharedMutex.tryWithWriteLock(defaultValue: R, closure: ()
  *
  * @return A new [SharedMutex] instance
  */
-expect fun SharedMutex(): SharedMutex
+public expect fun SharedMutex(): SharedMutex
