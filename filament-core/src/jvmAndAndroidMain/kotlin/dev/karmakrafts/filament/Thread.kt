@@ -23,10 +23,11 @@ import kotlin.concurrent.atomics.fetchAndIncrement
 import kotlin.time.Duration.Companion.nanoseconds
 import kotlin.time.DurationUnit
 import java.lang.Thread as JavaThread
+import java.lang.ThreadLocal as JavaThreadLocal
 
 private val internalThreadId: AtomicInt = AtomicInt(1) // Skip 0 since that's always main
 
-internal val threadAffinity: ThreadLocal<Int> = ThreadLocal.withInitial { Thread.NO_AFFINITY }
+internal val threadAffinity: JavaThreadLocal<Int> = JavaThreadLocal.withInitial { Thread.NO_AFFINITY }
 
 internal actual fun currentThread(): Thread = JvmThread(JavaThread.currentThread(), threadAffinity.get()!!)
 
