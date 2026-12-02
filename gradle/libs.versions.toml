@@ -13,6 +13,7 @@ dokka = "2.3.0" # https://github.com/Kotlin/dokka/releases
 karmaConventions = "1.23.0.329-SNAPSHOT" # https://github.com/karmakrafts/karma-conventions/tags
 jna = "5.19.1" # https://github.com/java-native-access/jna/tags
 oshi = "7.8.0" # https://github.com/oshi/oshi
+ktls = "1.0.0.1-SNAPSHOT"
 
 [libraries]
 
@@ -23,6 +24,8 @@ kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serializa
 kotlinx-atomicfu = { module = "org.jetbrains.kotlinx:atomicfu", version.ref = "kotlinxAtomicfu" }
 kotlinx-io-core = { module = "org.jetbrains.kotlinx:kotlinx-io-core", version.ref = "kotlinxIo" }
 kotlinx-io-bytestring = { module = "org.jetbrains.kotlinx:kotlinx-io-bytestring", version.ref = "kotlinxIo" }
+
+ktls-core = { module = "dev.karmakrafts.ktls:ktls-core", version.ref = "ktls" }
 
 jna = { module = "net.java.dev.jna:jna", version.ref = "jna" }
 jna-platform = { module = "net.java.dev.jna:jna-platform", version.ref = "jna" }

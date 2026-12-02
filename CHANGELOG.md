@@ -2,7 +2,7 @@
 
 ### Added
 
-- `ThreadLocal` wrapper type for a common way to express TLS
+- `ThreadLocal` wrapper type for a common way to express TLS through kTLS module
 - `Thread.spinLoopHint()` for more efficient spin loops compared to `Thread.yield()` if applicable
 - `Processor.vendor` exposes the human-readable CPU vendor name
 - `Processor.model` exposes the human-readable CPU model name

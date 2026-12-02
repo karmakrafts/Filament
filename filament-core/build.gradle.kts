@@ -94,6 +94,11 @@ kotlin {
         }
     }
     sourceSets {
+        commonMain {
+            dependencies {
+                api(libs.ktls.core)
+            }
+        }
         nativeMain {
             dependencies {
                 implementation(libs.kotlinx.atomicfu) // Used for ReentrantLock
