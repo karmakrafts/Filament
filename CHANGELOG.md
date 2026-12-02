@@ -1,5 +1,7 @@
 ## [Unreleased]
 
+## [2.4.0]
+
 ### Added
 
 - `ThreadLocal` wrapper type for a common way to express TLS through kTLS module
